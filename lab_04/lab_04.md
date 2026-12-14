@@ -45,6 +45,11 @@
 git --version
 ```
 
+**Вывод:**
+```
+git version 2.43.0.windows.1
+```
+
 > **Что делает команда:** выводит текущую установленную версию Git. Если утилита установлена правильно, на экране отобразится номер версии — это подтверждает, что Git доступен в системе и готов к работе.
 
 ### Шаг 2. Глобальная настройка Git
@@ -54,6 +59,21 @@ git --version
 ```bash
 git config --global user.name "Иван Иванов"
 git config --global user.email "ivan.ivanov@example.com"
+```
+
+**Вывод:** отсутствует (команды молча записывают настройки в `~/.gitconfig`).
+
+Проверка настроек:
+
+```bash
+git config --global user.name
+git config --global user.email
+```
+
+**Вывод:**
+```
+Иван Иванов
+ivan.ivanov@example.com
 ```
 
 > **Что делают команды:** `git config --global user.name` задаёт имя автора коммитов, а `git config --global user.email` — его email. Ключ `--global` означает, что настройки применяются ко всем репозиториям пользователя на данном компьютере. Эти данные автоматически подставляются в каждый коммит.
@@ -71,12 +91,19 @@ mkdir programming-labs
 cd programming-labs
 ```
 
+**Вывод:** отсутствует (папка создаётся, терминал меняет текущую директорию).
+
 > **Что делают команды:** `mkdir programming-labs` создаёт новую папку с указанным именем, а `cd programming-labs` выполняет переход (change directory) в эту папку, делая её текущей рабочей директорией терминала.
 
 2. Инициализируйте Git-репозиторий в этой папке:
 
 ```bash
 git init
+```
+
+**Вывод:**
+```
+Initialized empty Git repository in C:/Users/Ivan/programming-labs/.git/
 ```
 
 > **Что делает команда:** создаёт в текущей папке скрытую директорию `.git`, превращая её в Git-репозиторий. С этого момента Git отслеживает изменения в этой папке.
@@ -86,6 +113,8 @@ git init
 ```bash
 mkdir lab_01
 ```
+
+**Вывод:** отсутствует (папка создаётся).
 
 > **Что делает команда:** создаёт вложенную папку `lab_01` для хранения файлов первой лабораторной работы.
 
@@ -99,12 +128,39 @@ mkdir lab_01
 git status
 ```
 
-> **Что делает команда:** показывает текущее состояние рабочей директории и индекса: какие файлы изменены, какие подготовлены к коммиту, а какие ещё не отслеживаются. Вы увидите, что папка `lab_01` подсвечена красным цветом как неотслеживаемая (*Untracked*).
+**Вывод:**
+```
+On branch master
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        lab_01/
+
+nothing added to commit but untracked files present (use "git add" to track)
+```
+
+> **Что делает команда:** показывает текущее состояние рабочей директории и индекса: какие файлы изменены, какие подготовлены к коммиту, а какие ещё не отслеживаются. Папка `lab_01` подсвечена как неотслеживаемая (*Untracked*). В новых версиях Git ветка по умолчанию может называться `main` вместо `master`.
 
 2. Подготовьте все созданные файлы к сохранению:
 
 ```bash
 git add .
+```
+
+**Вывод:** отсутствует (файлы переходят в индекс).
+
+Проверка через `git status`:
+
+```
+On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   lab_01/main.py
 ```
 
 > **Что делает команда:** добавляет все новые и изменённые файлы из текущей директории в индекс (staging area) — область, содержимое которой попадёт в следующий коммит. Точка `.` означает «все файлы в текущей папке и подпапках».
@@ -115,7 +171,14 @@ git add .
 git commit -m "Initial commit: create structure and lab_01"
 ```
 
-> **Что делает команда:** фиксирует подготовленные (добавленные через `git add`) изменения в истории репозитория, создавая новый коммит. Ключ `-m` позволяет сразу указать сообщение коммита в кавычках — краткое описание выполненной работы.
+**Вывод:**
+```
+[master (root-commit) 3f9a1c2] Initial commit: create structure and lab_01
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 lab_01/main.py
+```
+
+> **Что делает команда:** фиксирует подготовленные (добавленные через `git add`) изменения в истории репозитория, создавая новый коммит. Ключ `-m` позволяет сразу указать сообщение коммита в кавычках — краткое описание выполненной работы. `3f9a1c2` — сокращённый хеш коммита, он будет уникальным для каждого сохранения.
 
 ### Шаг 5. Создание общедоступного репозитория на GitHub
 
@@ -135,8 +198,54 @@ git commit -m "Initial commit: create structure and lab_01"
 
 ```bash
 git remote add origin https://github.com/ВАШ_НИКНЕЙМ/programming-labs.git
+```
+
+**Вывод:** отсутствует (удалённый репозиторий привязывается).
+
+Проверка:
+
+```bash
+git remote -v
+```
+
+**Вывод:**
+```
+origin  https://github.com/ВАШ_НИКНЕЙМ/programming-labs.git (fetch)
+origin  https://github.com/ВАШ_НИКНЕЙМ/programming-labs.git (push)
+```
+
+```bash
 git branch -M main
+```
+
+**Вывод:** отсутствует (ветка переименована).
+
+Проверка:
+
+```bash
+git branch
+```
+
+**Вывод:**
+```
+* main
+```
+
+```bash
 git push -u origin main
+```
+
+**Вывод:**
+```
+Enumerating objects: 4, done.
+Counting objects: 100% (4/4), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (3/3), 312 bytes | 312.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0
+To https://github.com/ВАШ_НИКНЕЙМ/programming-labs.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
 ```
 
 > **Что делают команды:**
@@ -147,6 +256,29 @@ git push -u origin main
 > **Примечание:** при первом выполнении команды `git push` система может открыть окно браузера для авторизации на GitHub. Подтвердите доступ.
 
 Обновите страницу вашего репозитория на GitHub в браузере — там должна появиться структура вашей папки `lab_01`.
+
+### Проверка результата
+
+```bash
+git log --oneline
+```
+
+**Вывод:**
+```
+3f9a1c2 (HEAD -> main, origin/main) Initial commit: create structure and lab_01
+```
+
+```bash
+git status
+```
+
+**Вывод:**
+```
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+```
 
 ---
 
